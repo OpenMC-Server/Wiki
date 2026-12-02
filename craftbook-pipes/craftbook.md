@@ -69,6 +69,7 @@ Die beiden Schaltungen MC1110 und MC1111 geben dir die Möglichkeit, „Wireless
 - MC1111 „Receiver“ („Empfänger“): [CraftBook-Wiki](https://craftbook.enginehub.org/en/latest/mechanics/ics/MC1111/)
 
 Beachte: Vor dem „Transmitter“ muss die Redstone Leitung mindestens zwei Blöcke lang sein, da die Schaltung ansonsten unter Umständen nicht funktioniert. Am Receiver muss ggf. ein “s” ergänzt werden ("[MC1111]s"), um die Funktionalität zu gewährleisten.
+Sollten "alte" Wireless-Redstone Schilder seit dem 02.12.2026 nicht mehr funktionieren, versuche über `/detect-wireless-redstone` diese Schilder in einem 5x5-Chunk-Radius ausfindig zu machen und mit dem Server zu synchronisieren.
 
 ||| Schilder „Sender" und „Empfänger"
 ![](/images/SenderEmpfänger.png)
