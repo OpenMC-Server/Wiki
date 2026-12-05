@@ -1,57 +1,64 @@
 ---
-label: TPS-Schild
+label: TPS sign
 layout: default
 order: 495
 icon: pulse
 ---
 
-# Redstone-TPS-Schild
+# Redstone TPS sign
 
-Verfügbar ab **PipesRemastered 1.1.0**.
+Available from **PipesRemastered 1.1.0**.
 
-Mit einem TPS-Schild kannst du deine Anlage nur dann freigeben, wenn der Server ausreichend flüssig läuft. Der Hebel ist **AN, sobald der Mittelwert der letzten 30 Sekunden mindestens 15 TPS beträgt**. Unterhalb dieser Schwelle ist er AUS. Bei genau 15 TPS bleibt die Freigabe AN.
+A TPS sign lets you enable a machine only while the server is running smoothly enough. Its output lever is **ON when the rolling average over the last 30 seconds is at least 15 TPS**. Below that threshold, it is OFF. Exactly 15 TPS still enables the output.
 
-## Aufbau
+## Build the circuit
 
-1. Platziere einen vollen Block.
-2. Befestige vorne ein normales Wandschild und schreibe **`[TPS]` in die zweite Zeile**.
-3. Befestige auf der gegenüberliegenden Seite desselben Blocks einen Hebel. Dieser Hebel ist der Redstone-Ausgang.
-4. Verbinde den Hebel mit dem Freigabeeingang deiner Anlage, beispielsweise über eine UND-Schaltung mit deinem normalen Ein-/Ausschalter.
+1. Place a solid block.
+2. Attach a normal wall sign to its front and enter **`[TPS]` on line 2**.
+3. Attach a lever to the opposite side of the same block. This lever is the redstone output.
+4. Connect that output to your machine's enable input, for example through an AND gate with your normal on/off switch.
 
-Von der Seite gesehen: **Wandschild — Vollblock — Hebel**.
+Side view: **Wall sign — Solid block — Lever**.
 
-Die Beschriftung wird automatisch ergänzt:
+All four lines are filled automatically, using plain black text without glowing text:
 
-| Zeile | Anzeige |
-| --- | --- |
-| 1 | TPS-Freigabe |
-| 2 | `[TPS]` |
-| 3 | Aktueller 30-Sekunden-Mittelwert, z. B. `19,97 TPS (30s)` |
-| 4 | Globale Freigabeschwelle, standardmäßig `ab 15 TPS` |
-
-Lass Zeile 3 und 4 beim Erstellen leer. Nachträglich eingetragene Zahlen werden durch die Anzeige ersetzt; sie ändern den Schwellwert nicht. Ein stehendes oder hängendes Schild wird für diese Schaltung nicht unterstützt.
-
-## Verhalten
-
-- Alle TPS-Schilder auf demselben Server verwenden dieselbe Messung und denselben Schwellwert. Es gibt keine individuellen TPS-Einstellungen pro Schild.
-- Der Ausgang ist binär: **Signalstärke 15 bei AN**, sonst **0**. Die Signalstärke entspricht nicht dem gemessenen TPS-Wert.
-- Gemessen wird über **30 reale Sekunden**, nicht über die letzten 600 Ticks. Damit wird ein TPS-Einbruch im richtigen Zeitfenster berücksichtigt.
-- Nach einem Server- oder Plugin-Neustart bleibt die Freigabe während der ersten 30 Sekunden AUS. Das Schild zeigt währenddessen `Messung läuft...`.
-- Anzeige und Ausgang werden ungefähr einmal pro Sekunde abgeglichen. Bei sehr vielen Schildern wird die Verarbeitung auf mehrere Ticks verteilt.
-- Während der Server vollständig hängt, kann auch kein Redstone-Zustand geändert werden. Nach Fortsetzung fließt die Pause in die Messung ein.
-- Die Schaltung arbeitet nur in geladenen Chunks. Sie lädt keine Chunks nach.
-- Das Entfernen oder Umbenennen eines geladenen TPS-Schilds schaltet dessen vorhandenen Ausgang ab.
-
-Ein TPS-Schild schaltet deine Anlage nicht von selbst um: Die angeschlossene Redstone-Schaltung muss das Freigabesignal tatsächlich beachten.
-
-## Für das Serverteam
-
-In `plugins/PipesRemastered/tps-redstone.yml` steht die gemeinsame Schwelle:
-
-```yaml
-SchwellwertTPS: 15.0
+```text
+TPS-Check
+[TPS]
+19,97 TPS (30s)
+>= 15 TPS
 ```
 
-Die Messdauer beträgt fest 30 Sekunden. Auch Schildtitel und Anzeigetexte lassen sich in dieser Datei anpassen. Fehlende Einträge werden ergänzt. Mit `/pipe reload` wird die Konfiguration neu geladen; das bereits laufende Messfenster bleibt dabei erhalten.
+Line 3 shows the current 30-second average, using a decimal comma. Line 4 shows the server-wide threshold.
 
-Die Berechtigung `pipesremastered.tps.create` erlaubt das Erstellen von TPS-Schildern und ist standardmäßig für Spieler aktiv. Übliche Bau- und Schutzrechte gelten weiterhin.
+Leave lines 3 and 4 empty when creating the sign. Any numbers entered there are replaced by the display; they do not change the threshold. Standing signs and hanging signs are not supported for this circuit.
+
+## Behaviour
+
+- All TPS signs on a server share the same measurement and threshold. There are no individual TPS settings per sign.
+- The output is binary: **strength 15 when ON**, otherwise **0**. Signal strength does not scale with TPS.
+- The rolling window covers **30 real seconds**, rather than the last 600 ticks.
+- After a server or plugin restart, output stays OFF for the first 30 seconds. Line 3 displays `--,-- TPS (30s)` during warmup.
+- Display and output are reconciled approximately once per second. Processing many signs is spread over multiple ticks.
+- Redstone cannot change while the server thread is completely stalled. Once ticking resumes, the pause is included in the measurement.
+- The circuit only operates in loaded chunks; it never loads chunks itself.
+- Removing or renaming a loaded TPS sign switches its existing output OFF.
+
+The sign does not stop a machine by itself: your redstone wiring must actually use its enable signal.
+
+## Server configuration
+
+The shared threshold is configured in `plugins/PipesRemastered/tps-redstone.yml`:
+
+```yaml
+ThresholdTPS: 15.0
+Sign:
+  Title: 'TPS-Check'
+  Average: '%tps% TPS (30s)'
+  Warmup: '--,-- TPS (30s)'
+  Threshold: '>= %threshold% TPS'
+```
+
+The measurement window is fixed at 30 seconds. Sign text is always rendered black; colour codes and formatting are stripped. Missing configuration entries are added automatically. Use `/pipe reload` to reload settings while preserving the existing measurement window.
+
+The permission `pipesremastered.tps.create` allows players to create TPS signs and is enabled for players by default. Normal building and protection rules still apply.
