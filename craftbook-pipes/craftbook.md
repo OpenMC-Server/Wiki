@@ -79,5 +79,24 @@ Sollten "alte" Wireless-Redstone Schilder seit dem 02.12.2026 nicht mehr funktio
 
 ---
 
+## TPS-Schilder
+Die TPS-Schilder ermöglichen es dir, Redstone-Anlagen abhängig von der aktuellen Serverperformance zu steuern. Die TPS (Ticks pro Sekunde) geben an, wie viele Spielticks der Server pro Sekunde verarbeitet. Im Normalbetrieb liegt dieser Wert bei 20.
+
+Um ein TPS-Schild zu erstellen, schreibe `[TPS]` in die zweite Zeile eines Schildes. Die dritte und vierte Zeile werden automatisch befüllt:
+
+| Zeile | Inhalt |
+| --- | --- |
+| 2 | `[TPS]` |
+| 3 | Aktuelle TPS (Aktualisierung alle 30 Sekunden) |
+| 4 | Erforderliche Mindest-TPS (standardmäßig `15`) |
+
+Erreichen oder überschreiten die aktuellen TPS den Grenzwert, gibt das Schild ein Redstone-Signal der Stärke 15 aus. Unterschreiten die TPS diesen Wert, wird das Signal deaktiviert. Sobald der Grenzwert wieder erreicht wird, wird auch das Signal wieder aktiviert.
+
+Du kannst diese Funktion beispielsweise nutzen, um deine Farmen bei hoher Serverlast selbstständig zu regulieren. Verbinde hierzu das TPS-Schild mit der Steuerung deiner Farm, sodass diese nur bei aktivem Redstone-Signal betrieben wird. Sinkt die Serverperformance, pausiert die Farm automatisch und nimmt ihren Betrieb wieder auf, sobald sich die TPS ausreichend erholt haben.
+
+Beachte: Der TPS-Grenzwert wird serverseitig festgelegt und kann bei Bedarf vom Serverteam angepasst werden. Die Reaktion auf Änderungen erfolgt im Rahmen des Aktualisierungsintervalls.
+
+---
+
 ## Redstone-Jukebox
 Jukeboxen können mit Redstone gesteuert werden, um eingelegte Schallplatten zu starten. Das Redstone-Signal startet die Schallplatte auch neu, wenn sie bereits läuft. Das Stoppen ist aufgrund von Limitierungen nicht möglich, dies passiert weiterhin nur dann, wenn die Schallplatte beendet ist oder ausgeworfen wird.
