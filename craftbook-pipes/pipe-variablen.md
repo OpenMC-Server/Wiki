@@ -95,8 +95,8 @@ Um nach einer spezifischen Variable zu suchen, kannst du die Suche deines Browse
 | Geschälte Karmesinhyphen                          | stripped\_crimson\_hyphae                 | %s\_crimson\_hy%      | %bk%          |
 | Geschälte Wirrhyphen                              | stripped\_warped\_hyphae                  | %s\_warped\_hy%       | %bl%          |
 | Entrindetes Mangrovenholz                         | stripped\_mangrove_wood                   | %s\_mangrove\_wd%     | %xf%			|
-| Entrindetes Kirschholz							| stripped\_cherry_wood					    | %s\_cherry\_wd%		| %abo%			|
-| Entrindetes Blasseichenholz                        stripped_pale_oak_wood                     | %spoak_w%             | %ahw%         |
+| Entrindetes Kirschholz							              | stripped\_cherry_wood					            | %s\_cherry\_wd%		    | %abo%			|
+| Entrindetes Blasseichenholz                       | stripped_pale_oak_wood                    | %spoak_w%             | %ahw%         |
 
 ### Holzbretter und Stöcke
 {.compact}
