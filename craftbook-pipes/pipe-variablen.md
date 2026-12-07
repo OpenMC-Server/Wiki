@@ -152,7 +152,7 @@ Um nach einer spezifischen Variable zu suchen, kannst du die Suche deines Browse
 | Kirschholztreppe									| cherry\_stairs							| %cherry\_st%			| %abc%		    |
 | Bambustreppe                 				        | bamboo\_stairs          					| %bamboo\_st%          | %aan%			|
 | Bambusmosaiktreppe                                | bamboo\_mosaic_stairs          			| %bamboo\_mo\_st%      | %aam%			|
-| Blasseichenholztreppe                             | pale\_oak\_\stairs                        | %poak\_st%            | %ahy%         |
+| Blasseichenholztreppe                             | pale\_oak\_stairs                        | %poak\_st%            | %ahy%         |
 
 ### Zäune
 {.compact}
